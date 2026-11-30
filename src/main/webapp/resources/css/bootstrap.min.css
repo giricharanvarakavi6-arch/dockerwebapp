@@ -32,7 +32,7 @@ audio:not([controls]) {
 }
 
 a {
-    background-color: transparent
+    background-color: red
 }
 
 a:active, a:hover {
