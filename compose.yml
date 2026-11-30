@@ -4,7 +4,7 @@ services:
   app:
     image: appimage
     ports:
-      - "8081:8080"
+      - "8082:8080"
     networks:
       - vprofile-network
 
