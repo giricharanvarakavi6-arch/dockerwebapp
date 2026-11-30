@@ -2,20 +2,25 @@ version: "3.8"
 
 services:
   app:
-    image: appimage
+    image: vprofileapp
     ports:
-      - "8082:8080"
-    networks:
-      - vprofile-network
+      - "8080:8080"
+
+    depends_on:
+      - db
+
     deploy:
-      depends_on:
-        - db
+      replicas: 1
+      restart_policy:
+        condition: on-failure
 
   db:
-    image: dbimage
-    networks:
-      - vprofile-network
+    image: mariadb:10.6
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: accounts
 
-networks:
-  vprofile-network:
-    driver: overlay
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
