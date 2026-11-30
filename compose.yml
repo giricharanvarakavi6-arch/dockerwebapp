@@ -1,26 +1,27 @@
-version: "3.9"
+version: "3.8"
 
 services:
-  devopsdb:
-    image: shaikmustafa/flm-oct:db
+
+  app:
+    image: appimage
     ports:
-      - "3306:3306"
+      - "8080:8080"
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: on-failure
+    networks:
+      - vprofile-network
+
+  db:
+    image: dbimage
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
     networks:
-      - mynetwork
-
-  application:
-    image: shaikmustafa/flm-oct:javaapp
-    ports:
-      - "1111:8080"
-    deploy:
-      replicas: 3
-    depends_on:
-      - devopsdb
-    networks:
-      - mynetwork
+      - vprofile-network
 
 networks:
-  mynetwork:
+  vprofile-network:
     driver: overlay
