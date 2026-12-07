@@ -15,7 +15,7 @@ services:
       - mynetwork
 
   devopsdb:
-    image: giricharan123/flm:javaapp
+    image: giricharan123/flm:db
     ports:
       - "8083:8080"
     deploy:
