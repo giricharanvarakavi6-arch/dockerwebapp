@@ -1,35 +1,26 @@
-version: '3.8'
+version: "3.9"
 
 services:
-
   devopsdb:
-    image: giricharan123/flm:db
-    environment:
-      MYSQL_ROOT_PASSWORD: your_password
-      MYSQL_DATABASE: accounts
-    networks:
-      - mynetwork
-    volumes:
-      - dbdata:/var/lib/mysql
+    image: shaikmustafa/flm-oct:db
+    ports:
+      - "3306:3306"
     deploy:
       replicas: 1
+    networks:
+      - mynetwork
 
   application:
-    image: giricharan123/flm:javaapp
+    image: shaikmustafa/flm-oct:javaapp
     ports:
       - "8082:8080"
-    networks:
-      - mynetwork
+    deploy:
+      replicas: 3
     depends_on:
       - devopsdb
-      - vpromq01
-      - vprocache01
-    deploy:
-      replicas: 1
+    networks:
+      - mynetwork
 
 networks:
   mynetwork:
     driver: overlay
-
-volumes:
-  dbdata:
