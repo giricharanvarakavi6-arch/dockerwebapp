@@ -1,29 +1,49 @@
-version: "3.9"
+version: '3.8'
 
 services:
+
+  devopsdb:
+    image: giricharan123/flm:db
+    environment:
+      MYSQL_ROOT_PASSWORD: your_password
+      MYSQL_DATABASE: accounts
+    networks:
+      - mynetwork
+    volumes:
+      - dbdata:/var/lib/mysql
+    deploy:
+      replicas: 1
+
+  vpromq01:
+    image: rabbitmq:3-management
+    networks:
+      - mynetwork
+    deploy:
+      replicas: 1
+
+  vprocache01:
+    image: memcached:latest
+    networks:
+      - mynetwork
+    deploy:
+      replicas: 1
+
   application:
     image: giricharan123/flm:javaapp
     ports:
       - "8082:8080"
-    deploy:
-      replicas: 1
-      restart_policy:
-        condition: on-failure
+    networks:
+      - mynetwork
     depends_on:
       - devopsdb
-    networks:
-      - mynetwork
-
-  devopsdb:
-    image: giricharan123/flm:db
-    ports:
-      - "8083:8080"
+      - vpromq01
+      - vprocache01
     deploy:
       replicas: 1
-    networks:
-      - mynetwork
-    
 
 networks:
-  mynetwork: 
+  mynetwork:
     driver: overlay
+
+volumes:
+  dbdata:
