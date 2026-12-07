@@ -14,20 +14,6 @@ services:
     deploy:
       replicas: 1
 
-  vpromq01:
-    image: rabbitmq:3-management
-    networks:
-      - mynetwork
-    deploy:
-      replicas: 1
-
-  vprocache01:
-    image: memcached:latest
-    networks:
-      - mynetwork
-    deploy:
-      replicas: 1
-
   application:
     image: giricharan123/flm:javaapp
     ports:
